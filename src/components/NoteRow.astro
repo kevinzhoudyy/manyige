@@ -1,0 +1,23 @@
+---
+import { formatDate, type Note } from '../lib/content';
+import { notePlatform } from '../data/site';
+
+interface Props {
+  note: Note;
+  showSummary?: boolean;
+}
+const { note, showSummary = false } = Astro.props;
+---
+
+<a class="note-row" href={`/notes/${note.id}`}>
+  <time class="note-date" datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+  <span class:list={['platform', `platform-${note.data.platform}`]}>{notePlatform[note.data.platform]}</span>
+  <span class="note-row-main">
+    <span class="note-title">
+      {note.data.title}
+      {note.data.draft && <span class="draft-badge">草稿</span>}
+    </span>
+    {showSummary && <span class="note-summary">{note.data.summary}</span>}
+  </span>
+  <span class="note-arrow" aria-hidden="true">↗</span>
+</a>

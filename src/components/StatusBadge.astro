@@ -1,0 +1,13 @@
+---
+import { workStatus } from '../data/site';
+
+interface Props {
+  status: keyof typeof workStatus;
+}
+const { status } = Astro.props;
+---
+
+<span class:list={['status', `status-${status}`]}>
+  <span class="status-dot" aria-hidden="true"></span>
+  {workStatus[status]}
+</span>

@@ -1,0 +1,25 @@
+---
+import type { Work } from '../lib/content';
+
+interface Props {
+  work: Work;
+  size?: 'card' | 'wide' | 'thumb' | 'hero';
+  eager?: boolean;
+}
+const { work, size = 'card', eager = false } = Astro.props;
+---
+
+<div class:list={['cover', `cover-${size}`, `tone-${work.data.coverTone}`]}>
+  {work.data.cover ? (
+    <img
+      src={work.data.cover}
+      alt={`${work.data.title} 封面`}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  ) : (
+    <div class="cover-fallback">
+      <span>{work.data.title}</span>
+    </div>
+  )}
+</div>

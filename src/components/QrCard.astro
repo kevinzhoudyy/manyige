@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  sub: string;
+  src: string;
+}
+const { label, sub, src } = Astro.props;
+---
+
+<figure class="qr-card">
+  <img class="qr-img" src={src} alt={`${label}二维码，待替换`} loading="lazy" decoding="async" />
+  <figcaption>
+    <span class="qr-label">{label}</span>
+    <span class="qr-sub">{sub}</span>
+  </figcaption>
+</figure>

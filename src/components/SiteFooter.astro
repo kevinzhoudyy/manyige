@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="footer-mark">慢壹格 · LENTO</span>
+      <p>更新很慢，但不会断。</p>
+    </div>
+    <div class="footer-links">
+      <a href="/about">关于</a>
+      <a href={`mailto:${site.email}`}>邮箱</a>
+      <span>© {year}</span>
+    </div>
+    <div class="footer-version">v0.1.0 · STATIC DESIGN</div>
+  </div>
+</footer>

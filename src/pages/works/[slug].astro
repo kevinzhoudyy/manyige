@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { getWorks } from '../../lib/content';
+import { workType } from '../../data/site';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works', ({ data }) => data.detail === true);
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const detailWorks = (await getWorks()).filter((item) => item.data.detail);
+const index = detailWorks.findIndex((item) => item.id === work.id);
+const next = detailWorks[(index + 1) % detailWorks.length];
+---
+
+<BaseLayout title={work.data.title} description={work.data.summary} ogImage={work.data.cover}>
+  <article class="detail wrap">
+    <header class="detail-head">
+      <p class="kicker">CASE / {work.data.year}</p>
+      <div class="detail-title-grid">
+        <h1>{work.data.title}</h1>
+        <p>{work.data.summary}</p>
+      </div>
+      <div class="detail-meta">
+        <div><span>类型</span><strong>{workType[work.data.type]}</strong></div>
+        <div><span>状态</span><strong><StatusBadge status={work.data.status} /></strong></div>
+        <div><span>角色</span><strong>{work.data.role ?? '待补'}</strong></div>
+        <div><span>技术</span><strong>{work.data.stack.length ? work.data.stack.join(' · ') : '待补'}</strong></div>
+      </div>
+    </header>
+
+    <div class="detail-cover">
+      <Cover work={work} size="hero" eager />
+    </div>
+
+    <div class="detail-body">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="detail-aside">
+        <p class="kicker">LINKS / 入口</p>
+        <div class="detail-links">
+          {work.data.links.length > 0 ? (
+            work.data.links.map((link) =>
+              link.url ? (
+                <a class="detail-link" href={link.url} target="_blank" rel="noreferrer">
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ) : link.qr ? (
+                <div class="detail-qr">
+                  <img src={link.qr} alt={`${work.data.title}${link.label}`} loading="lazy" />
+                  <span>{link.label}</span>
+                </div>
+              ) : null
+            )
+          ) : (
+            <p class="aside-note">链接待补。</p>
+          )}
+        </div>
+        <p class="aside-note">截图和真实数据后续替换，当前为设计占位。</p>
+      </aside>
+    </div>
+
+    {next && (
+      <nav class="next-work" aria-label="下一个作品">
+        <span class="next-work-label">NEXT / 下一个</span>
+        <a class="next-work-title" href={`/works/${next.id}`}>{next.data.title} <span aria-hidden="true">→</span></a>
+      </nav>
+    )}
+  </article>
+</BaseLayout>

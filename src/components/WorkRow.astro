@@ -1,0 +1,29 @@
+---
+import Cover from './Cover.astro';
+import StatusBadge from './StatusBadge.astro';
+import { firstLink, type Work } from '../lib/content';
+import { workType } from '../data/site';
+
+interface Props {
+  work: Work;
+  index: number;
+}
+const { work, index } = Astro.props;
+const href = work.data.detail ? `/works/${work.id}` : firstLink(work);
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class:list={['work-row', !href && 'work-row-static']} data-type={work.data.type} {...(href ? { href } : {})}>
+  <span class="work-row-num">{String(index + 1).padStart(2, '0')}</span>
+  <span class="work-row-thumb"><Cover work={work} size="thumb" /></span>
+  <span class="work-row-main">
+    <span class="work-row-title">{work.data.title}</span>
+    <span class="work-row-summary">{work.data.summary}</span>
+  </span>
+  <span class="work-row-meta">
+    <span>{workType[work.data.type]}</span>
+    <span>{work.data.year}</span>
+    <StatusBadge status={work.data.status} />
+  </span>
+  <span class="work-row-arrow" aria-hidden="true">{href ? '↗' : '·'}</span>
+</Tag>

@@ -1,0 +1,14 @@
+---
+import QrCard from './QrCard.astro';
+import { site } from '../data/site';
+---
+
+<section class="section wrap follow-section">
+  <div class="follow-copy">
+    <p class="kicker">FOLLOW / 关注</p>
+    <h2 class="follow-title">更新很慢，<br />但不会断。</h2>
+    <p>公众号和小红书都叫「慢壹格LENTO」。二维码后续替换，先留一个位置。</p>
+  </div>
+  <QrCard label="公众号" sub="WECHAT" src={site.qr.wechat} />
+  <QrCard label="小红书" sub="XHS" src={site.qr.xhs} />
+</section>

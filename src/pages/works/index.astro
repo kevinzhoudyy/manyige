@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkRow from '../../components/WorkRow.astro';
+import { getWorks } from '../../lib/content';
+
+const works = await getWorks();
+const filters = [
+  { key: 'all', label: '全部' },
+  { key: 'miniprogram', label: '小程序' },
+  { key: 'web', label: '网页' },
+  { key: 'ios', label: 'iOS' },
+  { key: 'other', label: '其他' },
+];
+---
+
+<BaseLayout title="作品" description="慢壹格 LENTO 做过的作品：小程序、网页、iOS 应用。">
+  <header class="page-head wrap">
+    <p class="kicker">WORKS / 作品</p>
+    <div class="page-head-grid">
+      <h1 class="page-title">做过一些<br /><em>东西。</em></h1>
+      <p class="page-lede">
+        有的还在，有的已经归档。按类型、年份和状态排好，方便你找，也方便我盘点。
+      </p>
+    </div>
+  </header>
+
+  <section class="works-section wrap">
+    <div class="filter-bar" role="group" aria-label="按类型筛选">
+      {filters.map((filter) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter={filter.key}
+          aria-pressed={filter.key === 'all' ? 'true' : 'false'}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="works-index">
+      {works.map((work, index) => <WorkRow work={work} index={index} />)}
+    </div>
+    <p class="filter-empty" hidden>这一类还在做，先看看别的。</p>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const rows = document.querySelectorAll<HTMLElement>('.work-row');
+    const empty = document.querySelector<HTMLElement>('.filter-empty');
+
+    function applyFilter(filter: string) {
+      buttons.forEach((item) => {
+        item.setAttribute('aria-pressed', String(item.getAttribute('data-filter') === filter));
+      });
+
+      let visible = 0;
+      rows.forEach((row) => {
+        const show = filter === 'all' || row.getAttribute('data-type') === filter;
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (empty) empty.hidden = visible > 0;
+
+      const url = new URL(window.location.href);
+      if (filter === 'all') url.searchParams.delete('type');
+      else url.searchParams.set('type', filter);
+      window.history.replaceState(null, '', url);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        applyFilter(button.getAttribute('data-filter') ?? 'all');
+      });
+    });
+
+    const initial = new URLSearchParams(window.location.search).get('type');
+    if (initial && document.querySelector(`[data-filter="${initial}"]`)) applyFilter(initial);
+  </script>
+</BaseLayout>

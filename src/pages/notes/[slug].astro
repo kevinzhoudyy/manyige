@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getNotes } from '../../lib/content';
+import { notePlatform } from '../../data/site';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => {
+    return import.meta.env.PROD ? data.draft !== true : true;
+  });
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const related = (await getNotes()).filter((item) => item.id !== note.id).slice(0, 2);
+---
+
+<BaseLayout title={note.data.title} description={note.data.summary}>
+  <article class="article wrap">
+    <header class="article-head">
+      <p class="kicker">
+        {notePlatform[note.data.platform]} · {formatDate(note.data.date)}
+        {note.data.draft && <span class="draft-badge">草稿</span>}
+      </p>
+      <h1>{note.data.title}</h1>
+      <p class="article-summary">{note.data.summary}</p>
+    </header>
+
+    <div class="article-body prose">
+      <Content />
+    </div>
+
+    <footer class="article-foot">
+      <a href="/notes">← 回到文字</a>
+      {note.data.externalUrl && (
+        <a href={note.data.externalUrl} target="_blank" rel="noreferrer">查看原文 ↗</a>
+      )}
+    </footer>
+
+    {related.length > 0 && (
+      <aside class="article-related">
+        <p class="kicker">继续读</p>
+        <div class="note-list">
+          {related.map((item) => (
+            <a class="note-row" href={`/notes/${item.id}`}>
+              <time class="note-date" datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
+              <span class:list={['platform', `platform-${item.data.platform}`]}>
+                {notePlatform[item.data.platform]}
+              </span>
+              <span class="note-row-main"><span class="note-title">{item.data.title}</span></span>
+              <span class="note-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </aside>
+    )}
+  </article>
+</BaseLayout>

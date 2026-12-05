@@ -1,0 +1,28 @@
+---
+import Cover from './Cover.astro';
+import StatusBadge from './StatusBadge.astro';
+import { firstLink, type Work } from '../lib/content';
+import { workType } from '../data/site';
+
+interface Props {
+  work: Work;
+  variant?: 'main' | 'side';
+}
+const { work, variant = 'side' } = Astro.props;
+const href = work.data.detail ? `/works/${work.id}` : firstLink(work);
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  class:list={['work-card', `work-card-${variant}`]}
+  {...(href ? { href } : {})}
+>
+  <Cover work={work} size={variant === 'main' ? 'wide' : 'card'} eager={variant === 'main'} />
+  <div class="work-card-meta">
+    <span>{workType[work.data.type]}</span>
+    <StatusBadge status={work.data.status} />
+  </div>
+  <h3 class="work-title">{work.data.title}</h3>
+  <p class="work-summary">{work.data.summary}</p>
+  <span class="work-card-arrow" aria-hidden="true">{href ? '↗' : '·'}</span>
+</Tag>

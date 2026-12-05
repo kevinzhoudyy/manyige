@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import { formatDate, getNotes, yearOf } from '../../lib/content';
+import { notePlatform } from '../../data/site';
+
+const notes = await getNotes();
+const featured = notes.filter((note) => note.data.featured).slice(0, 3);
+const rest = notes.filter((note) => !featured.some((item) => item.id === note.id));
+const years = [...new Set(rest.map((note) => yearOf(note.data.date)))];
+const grouped = years.map((year) => ({
+  year,
+  notes: rest.filter((note) => yearOf(note.data.date) === year),
+}));
+---
+
+<BaseLayout title="文字" description="慢壹格 LENTO 的文章：关于慢、产品和完成。">
+  <header class="page-head wrap">
+    <p class="kicker">NOTES / 文字</p>
+    <div class="page-head-grid">
+      <h1 class="page-title">写下来，<br /><em>才算想过。</em></h1>
+      <p class="page-lede">
+        这里放站内长文，也放公众号和小红书的精选。更新不固定，但每一篇都尽量写完。
+      </p>
+    </div>
+  </header>
+
+  <section class="notes-featured wrap">
+    <div class="notes-featured-head">
+      <span class="section-index">01</span>
+      <h2 class="section-title">如果你只看三篇</h2>
+    </div>
+    <div class="notes-featured-grid">
+      {featured.map((note) => (
+        <a class="note-card" href={`/notes/${note.id}`}>
+          <div class="note-card-meta">
+            <span>{formatDate(note.data.date)}</span>
+            <span class:list={['platform', `platform-${note.data.platform}`]}>
+              {notePlatform[note.data.platform]}
+            </span>
+          </div>
+          <h3 class="note-card-title">
+            {note.data.title}
+            {note.data.draft && <span class="draft-badge">草稿</span>}
+          </h3>
+          <p class="note-card-summary">{note.data.summary}</p>
+          <span class="note-card-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="notes-archive wrap">
+    {grouped.map((group) => (
+      <div class="notes-year">
+        <div class="notes-year-head">
+          <span class="notes-year-label">ARCHIVE</span>
+          <h2>{group.year}</h2>
+        </div>
+        <div class="note-list">
+          {group.notes.map((note) => <NoteRow note={note} showSummary />)}
+        </div>
+      </div>
+    ))}
+    {rest.length === 0 && <p class="aside-note">更多文章还在写。</p>}
+  </section>
+</BaseLayout>

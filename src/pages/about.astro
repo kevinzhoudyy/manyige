@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FollowSection from '../components/FollowSection.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="关于" description="关于慢壹格 LENTO：为什么叫这个名字，以及我在做什么。">
+  <header class="page-head wrap">
+    <p class="kicker">ABOUT / 关于</p>
+    <div class="page-head-grid">
+      <h1 class="page-title page-title-about">慢一点，<br />也是一种<br /><em>做法。</em></h1>
+      <p class="page-lede">
+        我是慢壹格。做小程序、网页和 iOS 应用，也写一些关于慢下来的文字。
+      </p>
+    </div>
+  </header>
+
+  <section class="about-grid wrap">
+    <div class="about-portrait">
+      <div class="portrait-placeholder">
+        <span>照片待补</span>
+        <small>PORTRAIT</small>
+      </div>
+      <p class="caption">一张真实的照片，比任何 AI 头像都更适合这里。</p>
+    </div>
+
+    <div class="about-body prose">
+      <p>
+        我做东西比较慢。一个功能会想很久，一篇文章会改几遍，一个项目常常做了又停、停了又捡起来。
+        以前觉得这是缺点，后来发现，这大概就是我做事的方式。
+      </p>
+      <p>
+        这个站是一个索引：把我做过的小程序、网页、iOS 应用，还有写过的文章，收在同一个地方。
+        它不会更新得很快，但会一直长。
+      </p>
+
+      <h2>为什么叫「慢壹格」</h2>
+      <p>
+        「壹格」可以是胶片的一格，可以是网格的一格，也可以是每天只前进一格。
+        不急着把每一格填满，留一点空，反而更容易看清下一格要放什么。
+      </p>
+      <p>
+        「LENTO」是音乐里的“慢板”。不是停，是按自己的速度走。
+      </p>
+
+      <h2>我在做什么</h2>
+      <ul>
+        <li>做小程序：把复杂的事压进一块小屏幕。</li>
+        <li>做网页：给作品和文字一个稳定的地址。</li>
+        <li>做 iOS 应用：试一些“少一点、慢一点”的交互。</li>
+        <li>写文章：记录做东西的过程，不写成功学。</li>
+      </ul>
+
+      <h2>一些节点</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">2024</span>
+          <span class="timeline-text">开始做小程序，第一个项目上线又归档。</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <span class="timeline-text">做网页工具，开始把写作当成日常。</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2026</span>
+          <span class="timeline-text">做 iOS 应用，给「慢壹格」一个稳定的入口。</span>
+        </div>
+      </div>
+
+      <h2>联系</h2>
+      <p>
+        公众号和小红书都叫「慢壹格LENTO」。也可以发邮件到
+        <a href={`mailto:${site.email}`}>{site.email}</a>。
+      </p>
+    </div>
+  </section>
+
+  <FollowSection />
+</BaseLayout>

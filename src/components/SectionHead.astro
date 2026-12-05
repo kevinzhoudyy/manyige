@@ -1,0 +1,21 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+const { index, title, href, linkLabel = '查看全部' } = Astro.props;
+---
+
+<div class="section-head">
+  <div class="section-head-left">
+    <span class="section-index">{index}</span>
+    <h2 class="section-title">{title}</h2>
+  </div>
+  {href && (
+    <a class="section-link" href={href}>
+      {linkLabel} <span aria-hidden="true">↗</span>
+    </a>
+  )}
+</div>

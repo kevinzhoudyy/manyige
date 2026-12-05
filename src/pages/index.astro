@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import WorkCard from '../components/WorkCard.astro';
+import NoteRow from '../components/NoteRow.astro';
+import FollowSection from '../components/FollowSection.astro';
+import { getNotes, getWorks } from '../lib/content';
+import { site } from '../data/site';
+
+const works = (await getWorks()).filter((work) => work.data.featured).slice(0, 3);
+const notes = (await getNotes()).slice(0, 3);
+const [mainWork, ...sideWorks] = works;
+---
+
+<BaseLayout>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="kicker">个人索引 · EST. {site.since}</p>
+      <h1 class="hero-title">
+        慢一点，<br />
+        <em>把喜欢的事</em><br />
+        做完整。
+      </h1>
+      <p class="hero-lede">{site.intro}</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="/works">看作品 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/notes">读文字</a>
+      </div>
+      <p class="hero-now"><span class="dot" aria-hidden="true"></span>{site.current}</p>
+    </div>
+
+    <aside class="hero-issue" aria-label="慢壹格当前状态">
+      <div class="issue-top">
+        <span>ISSUE 001</span>
+        <span>2026.12</span>
+      </div>
+      <div class="issue-mark" aria-hidden="true">
+        <span>慢</span><span>壹</span><span>格</span>
+      </div>
+      <div class="issue-stamp" aria-hidden="true">慢</div>
+      <div class="issue-bottom">
+        <span>LENTO</span>
+        <span>ONE FRAME AT A TIME</span>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead index="01" title="精选作品" href="/works" linkLabel="全部作品" />
+    <div class="featured-grid">
+      {mainWork && <WorkCard work={mainWork} variant="main" />}
+      <div class="featured-side">
+        {sideWorks.map((work) => <WorkCard work={work} variant="side" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <SectionHead index="02" title="最近写下" href="/notes" linkLabel="全部文字" />
+    <div class="note-list">
+      {notes.map((note) => <NoteRow note={note} showSummary />)}
+    </div>
+  </section>
+
+  <FollowSection />
+</BaseLayout>

@@ -97,7 +97,10 @@ git log --oneline @{u}..HEAD 2>/dev/null || echo "没有 upstream"
 |---|---|
 | 有未推送的 commit | 直接 `git push` |
 | 有未提交的改动（如 `src/content/works/*.md`、`public/images/works/*`） | 确认不是垃圾/临时文件后 commit，再 push |
-| 没有配置 remote | 停下来问用户仓库地址；**不要自己新建仓库** |
+| 推送报认证失败 | 本仓库已配好 gh 认证，别改 remote；若仍失败，检查 `~/.zshrc` 里的 `GITHUB_TOKEN` 是否过期（它会盖掉 gh 登录态） |
+
+**远端**：`https://github.com/kevinzhoudyy/manyige.git`（私有，`main` 分支）。
+不要改远端地址，不要新建仓库。
 
 推完回报：commit hash + 远端地址。
 

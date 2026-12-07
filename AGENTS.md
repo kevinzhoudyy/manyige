@@ -79,6 +79,28 @@ npm run note:publish -- <slug>
 - `v0.1.0` = 静态页设计完成；`v1.0.0` = 首次正式上线。
 - 不提交 `node_modules/`、`dist/`、`.env`、个人隐私素材。
 
+### 远端推送由 Codex 负责（每次开工先做）
+
+内容可能由本机另一个写作工作区（WorkBuddy「跨agent写作管理器」）同步进来：
+它只做 `同步 → 构建 → commit`，**不 push**。推送统一由 Codex 完成。
+
+**开工第一件事，先执行：**
+
+```bash
+git status -sb
+git log --oneline @{u}..HEAD 2>/dev/null || echo "没有 upstream"
+```
+
+按结果处理，不要问用户：
+
+| 情况 | 怎么做 |
+|---|---|
+| 有未推送的 commit | 直接 `git push` |
+| 有未提交的改动（如 `src/content/works/*.md`、`public/images/works/*`） | 确认不是垃圾/临时文件后 commit，再 push |
+| 没有配置 remote | 停下来问用户仓库地址；**不要自己新建仓库** |
+
+推完回报：commit hash + 远端地址。
+
 ## 8. 不要做
 
 - 不要把作品/文章直接写进页面模板。

@@ -33,6 +33,8 @@ npm run note:publish -- <slug>
 - 旗舰项目：`detail: true`，正文写“为什么做 / 怎么做 / 结果”
 - 非旗舰：`detail: false`，填 `links` 外链即可
 - 封面图：`public/images/works/<slug>/cover.jpg`，没有就先用 `coverTone` 排版占位
+- `cover` 只用于首页/作品列表缩略图和 OG 图；作品详情页不自动插入封面，正文展示由 WorkBuddy 写入
+- 如果正文需要头图，直接在正文 Markdown 里写图片，模板不会再额外渲染一张
 
 ## 状态流转
 

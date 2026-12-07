@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cover from '../../components/Cover.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { getWorks } from '../../lib/content';
 import { workType } from '../../data/site';
@@ -36,10 +35,6 @@ const next = detailWorks[(index + 1) % detailWorks.length];
         <div><span>技术</span><strong>{work.data.stack.length ? work.data.stack.join(' · ') : '待补'}</strong></div>
       </div>
     </header>
-
-    <div class="detail-cover">
-      <Cover work={work} size="hero" eager />
-    </div>
 
     <div class="detail-body">
       <div class="prose">

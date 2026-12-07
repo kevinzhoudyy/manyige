@@ -60,7 +60,9 @@ const next = detailWorks[(index + 1) % detailWorks.length];
             <p class="aside-note">链接待补。</p>
           )}
         </div>
-        <p class="aside-note">截图和真实数据后续替换，当前为设计占位。</p>
+        {!work.data.links.some((link) => link.url) && (
+          <p class="aside-note">截图和真实数据后续替换，当前为设计占位。</p>
+        )}
       </aside>
     </div>
 

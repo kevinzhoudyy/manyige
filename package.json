@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "sync:feishu": "node scripts/sync-feishu.mjs",
     "note:new": "node scripts/note.mjs new",
     "note:list": "node scripts/note.mjs list",
     "note:edit": "node scripts/note.mjs edit",
